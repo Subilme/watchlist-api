@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: watchlist
+  datasource:
+    url: jdbc:h2:mem:watchlist
+  h2:
+    console:
+      enabled: true
+  jpa:
+    show-sql: true
+
+server:
+  port: 8080

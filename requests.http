@@ -1,0 +1,29 @@
+### Создать
+POST http://localhost:8080/api/items
+Content-Type: application/json
+
+{ "tmdbId": 603, "title": "The Matrix" }
+
+### Список
+GET http://localhost:8080/api/items
+
+### Фильтр по статусу
+GET http://localhost:8080/api/items?status=PLANNED
+
+### Обновить
+PUT http://localhost:8080/api/items/1
+Content-Type: application/json
+
+{ "status": "WATCHED", "rating": 9, "note": "Классика" }
+
+### Невалидный запрос (ждём 400)
+PUT http://localhost:8080/api/items/1
+Content-Type: application/json
+
+{ "status": "WATCHED", "rating": 42 }
+
+### Несуществующий id (ждём 404)
+GET http://localhost:8080/api/items/999
+
+### Удалить
+DELETE http://localhost:8080/api/items/1
